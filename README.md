@@ -1,5 +1,7 @@
 # M2 · 会议纪要自动化流程：三层提炼法
 
+![License](https://img.shields.io/badge/license-MIT-blue.svg) ![Python](https://img.shields.io/badge/python-3.8%2B-3776ab.svg) [![CI](https://github.com/suantea/meeting-minutes-kit/actions/workflows/test.yml/badge.svg)](https://github.com/suantea/meeting-minutes-kit/actions/workflows/test.yml) ![PRs](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)
+
 > 把"开完会花 2.5 小时整理纪要"压到 20 分钟。
 > 适用：所有"会后要出纪要 + 要出待办"的场景（周会、项目会、评审会、例会）。
 > 作者：自用 20+ 次后整理。免费使用，可随意转发。
