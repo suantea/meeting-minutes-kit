@@ -1,0 +1,36 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run on example transcript
+        run: |
+          python tools/build_minutes.py "示例/AI三层输出-供应商季度评审.txt" --out ./out
+          echo "--- outputs ---"
+          ls -1 ./out
+          ls ./out/纪要-*.md >/dev/null 2>&1
+          ls ./out/待办清单-*.csv >/dev/null 2>&1
+      - name: Check todo parser unit cases
+        run: |
+          python - <<'PY'
+          import sys
+          sys.path.insert(0, "tools")
+          import build_minutes as bm
+          cases = {
+              "- 张三，向供应商发样品需求函，11-10 前": ("张三", "向供应商发样品需求函", "11-10 前"),
+              "- 核实新供应商资质文件": ("未指名", "核实新供应商资质文件", ""),
+          }
+          for line, want in cases.items():
+              got = bm.clean_todo_line(line)
+              assert got == want, f"{line!r}: {got} != {want}"
+          print("parser OK")
+          PY
